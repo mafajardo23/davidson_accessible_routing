@@ -19,3 +19,7 @@ for u, v, k in nearest:
 
 edges = ox.graph_to_gdfs(G, nodes=False)
 edges[["length", "highway", "is_stairs"]].reset_index().to_csv("edges.csv")
+
+
+colors = ["red" if d["is_stairs"] else "gray" for _, _, _, d in G.edges(keys=True, data=True)]
+ox.plot_graph(G, edge_color=colors, show=False, save=True, filepath="stairs_check.png")
