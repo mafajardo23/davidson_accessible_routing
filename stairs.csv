@@ -2,9 +2,9 @@ name,lat,lon
 Chambers front steps,35.50005941,-80.84547325
 Chambers side steps, 35.50050, -80.84508
 Belk and Chambers connecting steps, 35.50100, -80.84490
-Belk pathway steps(left), 35.50161, 80.84525
-Between Cannon and Sentelle steps,35.50133, 80.84414
-Pathway to Wall steps, 35.50067, 80.84392
-Baker steps, 35.49945, 80.84167 
-Game Changers steps, 35.50447, 80.84363
-Belk pathway steps(right), 35.50181, 80.84427 
+Belk pathway steps(left), 35.50161, -80.84525
+Between Cannon and Sentelle steps,35.50133, -80.84414
+Pathway to Wall steps, 35.50067, -80.84392
+Baker steps, 35.49945, -80.84167 
+Game Changers steps, 35.50447, -80.84363
+Belk pathway steps(right), 35.50181, -80.84427 
