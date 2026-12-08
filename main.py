@@ -1,0 +1,151 @@
+
+"""
+Davidson Accessible Routing - CSC 370 final project (skeleton)
+ 
+Compares BFS, DFS, UCS, and A* on the Davidson campus walking graph,
+in standard mode and step-free mode (edges flagged is_stairs are removed).
+ 
+Data files (created by map_data.py and add_stairs.py):
+  nodes.csv : osmid (index), y (lat), x (lon)
+  edges.csv : u, v, key, length (meters), highway, is_stairs
+"""
+ 
+import heapq
+import math
+import random
+import time
+from collections import deque
+ 
+import pandas as pd
+ 
+ 
+# ---------------------------------------------------------------
+# 1. LOADING THE GRAPH
+# ---------------------------------------------------------------
+def load_graph(step_free=False):
+    """
+    Return (coords, adj).
+ 
+    coords: dict mapping node id -> (lat, lon)
+    adj:    dict mapping node id -> {neighbor id: edge length in meters}
+ 
+    Hints:
+      - read nodes.csv with index_col=0, edges.csv normally
+      - if step_free is True, skip any edge where is_stairs is True
+      - the same (u, v) pair can appear more than once (different "key"),
+        so keep the shortest length
+      - make sure every node has an entry in adj, even with no edges
+    """
+    # TODO
+    pass
+ 
+ 
+# ---------------------------------------------------------------
+# 2. HELPERS
+# ---------------------------------------------------------------
+def haversine(a, b):
+    """
+    Straight-line distance in meters between a=(lat, lon) and b=(lat, lon).
+    This is your A* heuristic (admissible: never overestimates walking distance).
+ 
+    Hint: look up the haversine formula; Earth radius is about 6,371,000 m.
+    """
+    # TODO
+    pass
+ 
+ 
+def build_path(parent, node):
+    """Walk the parent dict backward from node to the start; return the path as a list start -> node."""
+    # TODO
+    pass
+ 
+ 
+def path_cost(adj, path):
+    """Total length in meters of a path (a list of node ids)."""
+    # TODO
+    pass
+ 
+ 
+# ---------------------------------------------------------------
+# 3. SEARCH ALGORITHMS
+# Each returns (path or None, nodes_expanded)
+# ---------------------------------------------------------------
+def bfs(adj, start, goal):
+    """
+    Breadth-first search (queue / deque).
+    Finds the path with the fewest edges, NOT the shortest distance.
+    Count a node as "expanded" when you pop it from the frontier.
+    """
+    # TODO
+    pass
+ 
+ 
+def dfs(adj, start, goal):
+    """
+    Depth-first search (stack / list).
+    Finds some path, with no optimality guarantee.
+    Use a visited/parent dict so you don't loop forever.
+    """
+    # TODO
+    pass
+ 
+ 
+def ucs(adj, start, goal):
+    """
+    Uniform-cost search (priority queue ordered by cost so far, g).
+    Optimal. Hint: heapq with (cost, node) tuples; skip nodes you've
+    already finalized when you pop a stale entry.
+    """
+    # TODO
+    pass
+ 
+ 
+def astar(adj, start, goal, h):
+    """
+    A* search: like UCS but order by f = g + h(node).
+    h is a function: h(node) -> estimated distance to goal.
+    With h = lambda n: 0, A* behaves exactly like UCS (nice sanity check).
+    """
+    # TODO
+    pass
+ 
+ 
+# ---------------------------------------------------------------
+# 4. EXPERIMENTS
+# ---------------------------------------------------------------
+def run_experiments(num_pairs=50, seed=1):
+    """
+    For each random (start, goal) pair, in both standard and step-free mode,
+    run every method and record one row per trial:
+      start, goal, mode, method, found (bool), cost_m, expanded, ms
+ 
+    Hints:
+      - random.seed(seed) so results are reproducible
+      - skip pairs with no route even in standard mode (use ucs to check)
+      - time each run with time.perf_counter()
+      - for A*, the heuristic is lambda n: haversine(coords[n], coords[goal])
+      - save the results DataFrame to results.csv and return it
+    """
+    # TODO
+    pass
+ 
+ 
+# ---------------------------------------------------------------
+# 5. SANITY CHECKS (do these before the big experiment)
+# ---------------------------------------------------------------
+def sanity_check():
+    """
+    Pick a handful of node pairs and confirm:
+      - UCS and A* return the same cost (if not, something is wrong)
+      - BFS/DFS costs are >= UCS cost
+      - step-free cost >= standard cost, or no route found
+    """
+    # TODO
+    pass
+ 
+ 
+if __name__ == "__main__":
+    # sanity_check()
+    # df = run_experiments()
+    # print(df.groupby(["mode", "method"])[["found", "cost_m", "expanded", "ms"]].mean())
+    pass
