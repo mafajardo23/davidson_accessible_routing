@@ -36,10 +36,30 @@ def load_graph(step_free=False):
         so keep the shortest length
       - make sure every node has an entry in adj, even with no edges
     """
-    # TODO
 
     nodes = pd.read_csv("nodes.csv", index_col=0)
     edges = pd.read_csv("edges.csv")
+
+    coords = {}
+    for id, row in nodes.iterrows():
+        coords[id] = (row['y'], row['x'])
+
+    adj = {node: {} for node in coords}
+
+    for i, row in edges.iterrows():
+        u = row["u"]
+        v = row["v"]
+        length = row["length"]
+        is_stairs = row["is_stairs"]
+        #if its a stair on step_free, don't need it, skip
+        if step_free and is_stairs == True:
+            continue
+        #add edge if we haven't seen it.
+        if v not in adj[u]:
+            adj[u][v] = length
+        elif length < adj[u][v]:
+            #sometimes we can have two or more paths, write the shortest one 
+            adj[u][v] = length
  
  
 # ---------------------------------------------------------------
