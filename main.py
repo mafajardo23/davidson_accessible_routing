@@ -22,7 +22,7 @@ import pandas as pd
 # ---------------------------------------------------------------
 # 1. LOADING THE GRAPH
 # ---------------------------------------------------------------
-def load_graph(step_free=False):
+def load_graph(step_free):
     """
     Return (coords, adj).
  
@@ -60,20 +60,21 @@ def load_graph(step_free=False):
         elif length < adj[u][v]:
             #sometimes we can have two or more paths, write the shortest one 
             adj[u][v] = length
- 
+
+    return coords, adj
  
 # ---------------------------------------------------------------
 # 2. HELPERS
 # ---------------------------------------------------------------
 def haversine(a, b):
     """
-    Straight-line distance in meters between a=(lat, lon) and b=(lat, lon).
+    Straight-line distance in meters (on a sphere) between a=(lat, lon) and b=(lat, lon).
     This is your A* heuristic (admissible: never overestimates walking distance).
  
     Hint: look up the haversine formula; Earth radius is about 6,371,000 m.
     """
-    # TODO
-    pass
+    
+    
  
  
 def build_path(parent, node):
