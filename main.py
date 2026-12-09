@@ -73,8 +73,20 @@ def haversine(a, b):
  
     Hint: look up the haversine formula; Earth radius is about 6,371,000 m.
     """
-    
-    
+    TWO = 2
+    EARTH_RADIUS = 6371000  # Earth radius in meters
+
+    #convert measurments to radians so python can do sin and cos
+    lat1 = math.radians(a[0])
+    lon1 = math.radians(a[1])
+    lat2 = math.radians(b[0])
+    lon2 = math.radians(b[1])
+    diff_lat = lat2 - lat1
+    diff_lon = lon2 - lon1
+
+    calc = math.sin(diff_lat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(diff_lon / 2) ** 2
+
+    return TWO * EARTH_RADIUS * math.asin(math.sqrt(calc))
  
  
 def build_path(parent, node):
