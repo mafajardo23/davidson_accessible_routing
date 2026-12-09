@@ -6,7 +6,7 @@ Compares BFS, DFS, UCS, and A* on the Davidson campus walking graph,
 in standard mode and step-free mode (edges flagged is_stairs are removed).
  
 Data files (created by map_data.py and add_stairs.py):
-  nodes.csv : osmid (index), y (lat), x (lon)
+  nodes.csv : osmid (index from OSM), y (lat), x (lon)
   edges.csv : u, v, key, length (meters), highway, is_stairs
 """
  
@@ -37,7 +37,9 @@ def load_graph(step_free=False):
       - make sure every node has an entry in adj, even with no edges
     """
     # TODO
-    pass
+
+    nodes = pd.read_csv("nodes.csv", index_col=0)
+    edges = pd.read_csv("edges.csv")
  
  
 # ---------------------------------------------------------------
