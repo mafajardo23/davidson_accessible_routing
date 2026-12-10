@@ -93,8 +93,11 @@ def build_path(parent, node):
     """Walk the parent dict backward from node to the start; 
     return the path as a list start -> node."""
     # TODO
-    pass
- 
+    path = []
+    while node is not None:
+        path.append(node)
+        node = parent[node]
+    return path
  
 def path_cost(adj, path):
     """Total length in meters of a path (a list of node ids)."""
