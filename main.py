@@ -102,7 +102,12 @@ def build_path(parent, node):
 def path_cost(adj, path):
     """Total length in meters of a path (a list of node ids)."""
     # TODO
-    pass
+    counter = 0
+    
+    for i in range(len(path) - 1):
+        counter = counter + adj[path[i]][path[i + 1]]
+
+    return counter
  
  
 # ---------------------------------------------------------------
