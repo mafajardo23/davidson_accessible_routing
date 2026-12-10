@@ -103,7 +103,7 @@ def path_cost(adj, path):
     """Total length in meters of a path (a list of node ids)."""
     # TODO
     counter = 0
-    
+
     for i in range(len(path) - 1):
         counter = counter + adj[path[i]][path[i + 1]]
 
@@ -120,8 +120,29 @@ def bfs(adj, start, goal):
     Finds the path with the fewest edges, NOT the shortest distance.
     Count a node as "expanded" when you pop it from the frontier.
     """
-    # TODO
-    pass
+    frontier = []
+    frontier.append(start)
+    expanded = 0
+
+    parent = {}
+    # the start came from nowhere.
+    parent[start] = None
+
+    while len(frontier) > 0:
+        current = frontier.pop(0)
+        expanded = expanded + 1
+
+        if current == goal:
+            path = build_path(parent, current)
+            return path, expanded
+
+        for adjacent in adj[current]:
+            if adjacent not in parent:
+                parent[adjacent] = current
+                frontier.append(adjacent)
+
+    #break if no path was found
+    return None, expanded
  
  
 def dfs(adj, start, goal):
