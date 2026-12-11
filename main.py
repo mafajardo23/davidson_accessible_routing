@@ -17,6 +17,8 @@ import time
 from collections import deque
  
 import pandas as pd
+import heapq
+
  
  
 # ---------------------------------------------------------------
@@ -173,8 +175,8 @@ def ucs(adj, start, goal):
     Optimal. Hint: heapq with (cost, node) tuples; skip nodes you've
     already finalized when you pop a stale entry.
     """
-    # TODO
-    pass
+    
+    return astar(adj, start, goal, 0)
  
  
 def astar(adj, start, goal, h):
@@ -183,7 +185,33 @@ def astar(adj, start, goal, h):
     h is a function: h(node) -> estimated distance to goal.
     With h = lambda n: 0, A* behaves exactly like UCS (nice sanity check).
     """
-    
+
+    num_nodes = 0
+    g = {start: 0}            #cheapest cost that is known so far from start to each node
+    parent = {start: None}    #rebuilds the path
+    pq = []
+    heapq.heappush(pq, (h(start), start))   # (f (used to order the pq), node)
+    visited = set()     #tracks all nodes already visited 
+
+    while pq:
+        f, current = heapq.heappop(pq)
+
+        if current in visited:    #visited so skip. we already found a cheaper way here
+            continue
+        visited.add(current)
+        num_nodes += 1
+
+        if current == goal:
+            return build_path(parent, current), num_nodes
+
+        for neighbor, w in adj[current].items():
+            new_g = g[current] + w
+            if neighbor not in g or new_g < g[neighbor]:
+                g[neighbor] = new_g
+                parent[neighbor] = current
+                heapq.heappush(pq, (new_g + h(neighbor), neighbor))
+
+    return None, num_nodes
  
 # ---------------------------------------------------------------
 # 4. EXPERIMENTS
@@ -201,8 +229,36 @@ def run_experiments(num_pairs=50, seed=1):
       - for A*, the heuristic is lambda n: haversine(coords[n], coords[goal])
       - save the results DataFrame to results.csv and return it
     """
-    # TODO
-    pass
+    coords, adj_std = load_graph(step_free=False)
+    _, adj_sf = load_graph(step_free=True)
+    random.seed(seed)
+    rows = []
+    attempts = 0
+    while len(rows) < num_pairs * 2 and attempts < 10000:
+        attempts += 1
+        s, t = random.sample(list(coords), 2)
+        if ucs(adj_std, s, t)[0] is None:   # skip pairs with no route at all
+            continue
+        for mode, adj in (("standard", adj_std), ("step_free", adj_sf)):
+            methods = {
+                "BFS": lambda: bfs(adj, s, t),
+                "DFS": lambda: dfs(adj, s, t),
+                "UCS": lambda: ucs(adj, s, t),
+                "A*": lambda: astar(adj, s, t, h=lambda n: haversine(coords[n], coords[t])),
+            }
+            for name, fn in methods.items():
+                t0 = time.perf_counter()
+                path, expanded = fn()
+                rows.append({
+                    "start": s, "goal": t, "mode": mode, "method": name,
+                    "found": path is not None,
+                    "cost_m": path_cost(adj, path) if path else None,
+                    "expanded": expanded,
+                    "ms": (time.perf_counter() - t0) * 1000,
+                })
+    df = pd.DataFrame(rows)
+    df.to_csv("results.csv", index=False)
+    return df
  
  
 # ---------------------------------------------------------------
