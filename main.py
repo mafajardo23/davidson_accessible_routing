@@ -151,8 +151,20 @@ def dfs(adj, start, goal):
     Finds some path, with no optimality guarantee.
     Use a visited/parent dict so you don't loop forever.
     """
-    # TODO
-    pass
+    parent = {start : None}
+    stack = [start]
+    expanded = 0
+
+    while stack:
+        n = stack.pop()
+        expanded = expanded + 1
+        if n == goal:
+            return build_path(parent, n), expanded
+        for adjacents in adj[n]:
+            if adjacents not in parent:
+                parent[adjacents] = n
+                stack.append(adjacents)
+    return None, expanded
  
  
 def ucs(adj, start, goal):
@@ -171,9 +183,7 @@ def astar(adj, start, goal, h):
     h is a function: h(node) -> estimated distance to goal.
     With h = lambda n: 0, A* behaves exactly like UCS (nice sanity check).
     """
-    # TODO
-    pass
- 
+    
  
 # ---------------------------------------------------------------
 # 4. EXPERIMENTS
