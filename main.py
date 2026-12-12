@@ -17,7 +17,7 @@ import time
 from collections import deque
  
 import pandas as pd
-import heapq
+
 
  
  
@@ -99,7 +99,7 @@ def build_path(parent, node):
     while node is not None:
         path.append(node)
         node = parent[node]
-    return path
+    return path [: : -1]
  
 def path_cost(adj, path):
     """Total length in meters of a path (a list of node ids)."""
@@ -176,7 +176,7 @@ def ucs(adj, start, goal):
     already finalized when you pop a stale entry.
     """
     
-    return astar(adj, start, goal, 0)
+    return astar(adj, start, goal, lambda n: 0)
  
  
 def astar(adj, start, goal, h):
@@ -233,12 +233,21 @@ def run_experiments(num_pairs=50, seed=1):
     _, adj_sf = load_graph(step_free=True)
     random.seed(seed)
     rows = []
+    pairs = 0
     attempts = 0
-    while len(rows) < num_pairs * 2 and attempts < 10000:
+    while pairs < num_pairs and attempts < 10000:
         attempts += 1
         s, t = random.sample(list(coords), 2)
-        if ucs(adj_std, s, t)[0] is None:   # skip pairs with no route at all
+        if ucs(adj_std, s, t)[0] is None:
             continue
+        pairs += 1
+
+        heuristics = {
+            "a* haversine": lambda n: haversine(coords[n], coords[t]),
+            "a* half":      lambda n: 0.5 * haversine(coords[n], coords[t]),
+            "a* weighted":  lambda n: 1.5 * haversine(coords[n], coords[t]),
+        }
+        
         for mode, adj in (("standard", adj_std), ("step_free", adj_sf)):
             methods = {
                 "BFS": lambda: bfs(adj, s, t),
@@ -246,6 +255,10 @@ def run_experiments(num_pairs=50, seed=1):
                 "UCS": lambda: ucs(adj, s, t),
                 "A*": lambda: astar(adj, s, t, h=lambda n: haversine(coords[n], coords[t])),
             }
+
+            for hname, hfn in heuristics.items():
+                methods[hname] = lambda hfn=hfn: astar(adj, s, t, hfn)
+                
             for name, fn in methods.items():
                 t0 = time.perf_counter()
                 path, expanded = fn()
@@ -259,24 +272,21 @@ def run_experiments(num_pairs=50, seed=1):
     df = pd.DataFrame(rows)
     df.to_csv("results.csv", index=False)
     return df
- 
- 
-# ---------------------------------------------------------------
-# 5. SANITY CHECKS (do these before the big experiment)
-# ---------------------------------------------------------------
-def sanity_check():
-    """
-    Pick a handful of node pairs and confirm:
-      - UCS and A* return the same cost (if not, something is wrong)
-      - BFS/DFS costs are >= UCS cost
-      - step-free cost >= standard cost, or no route found
-    """
-    # TODO
-    pass
- 
+  
  
 if __name__ == "__main__":
     # sanity_check()
     # df = run_experiments()
     # print(df.groupby(["mode", "method"])[["found", "cost_m", "expanded", "ms"]].mean())
-    pass
+     coords, adj = load_graph(step_free=False)
+     random.seed(1)
+     start, goal = random.sample(list(coords), 2)
+     h = lambda n: haversine(coords[n], coords[goal])
+
+for name, result in [("BFS", bfs(adj, start, goal)),
+                         ("DFS", dfs(adj, start, goal)),
+                         ("UCS", ucs(adj, start, goal)),
+                         ("A*", astar(adj, start, goal, h))]:
+        path, expanded = result
+        cost = path_cost(adj, path) if path else None
+        print(name, "| found:", path is not None, "| cost:", cost, "| expanded:", expanded)
