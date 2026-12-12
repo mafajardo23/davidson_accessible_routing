@@ -187,9 +187,9 @@ def astar(adj, start, goal, h):
     """
 
     num_nodes = 0
-    g = {start: 0}            #cheapest cost that is known so far from start to each node
-    parent = {start: None}    #rebuilds the path
-    pq = []
+    g = {start: 0}            #cheapest cost that is known so far from start to each node -> f(n) = g(n) + h(n)
+    parent = {start: None}    #rebuilds path
+    pq = [] 
     heapq.heappush(pq, (h(start), start))   # (f (used to order the pq), node)
     visited = set()     #tracks all nodes already visited 
 
@@ -243,9 +243,9 @@ def run_experiments(num_pairs=50, seed=1):
         pairs += 1
 
         heuristics = {
-            "a* haversine": lambda n: haversine(coords[n], coords[t]),
-            "a* half":      lambda n: 0.5 * haversine(coords[n], coords[t]),
-            "a* weighted":  lambda n: 1.5 * haversine(coords[n], coords[t]),
+            "a* haversine": lambda n: haversine(coords[n], coords[t]),    #admissible
+            "a* half":      lambda n: 0.5 * haversine(coords[n], coords[t]), #admissible
+            "a* weighted":  lambda n: 1.5 * haversine(coords[n], coords[t]), #overestimates and is not admissible
         }
         
         for mode, adj in (("standard", adj_std), ("step_free", adj_sf)):
