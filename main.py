@@ -253,7 +253,6 @@ def run_experiments(num_pairs=50, seed=1):
                 "BFS": lambda: bfs(adj, s, t),
                 "DFS": lambda: dfs(adj, s, t),
                 "UCS": lambda: ucs(adj, s, t),
-                "A*": lambda: astar(adj, s, t, h=lambda n: haversine(coords[n], coords[t])),
             }
 
             for hname, hfn in heuristics.items():
@@ -279,7 +278,7 @@ if __name__ == "__main__":
     # df = run_experiments()
     # print(df.groupby(["mode", "method"])[["found", "cost_m", "expanded", "ms"]].mean())
 
-    df = run_experiments(num_pairs=10)   # start small, raise to 50 once it works
+    df = run_experiments(num_pairs=10)   # make this number bigger/change it
     print(df.groupby(["mode", "method"])[["found", "cost_m", "expanded", "ms"]].mean())
 
 
