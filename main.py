@@ -258,7 +258,7 @@ def run_experiments(num_pairs=50, seed=1):
 
             for hname, hfn in heuristics.items():
                 methods[hname] = lambda hfn=hfn: astar(adj, s, t, hfn)
-                
+
             for name, fn in methods.items():
                 t0 = time.perf_counter()
                 path, expanded = fn()
@@ -278,15 +278,19 @@ if __name__ == "__main__":
     # sanity_check()
     # df = run_experiments()
     # print(df.groupby(["mode", "method"])[["found", "cost_m", "expanded", "ms"]].mean())
-     coords, adj = load_graph(step_free=False)
-     random.seed(1)
-     start, goal = random.sample(list(coords), 2)
-     h = lambda n: haversine(coords[n], coords[goal])
 
-for name, result in [("BFS", bfs(adj, start, goal)),
-                         ("DFS", dfs(adj, start, goal)),
-                         ("UCS", ucs(adj, start, goal)),
-                         ("A*", astar(adj, start, goal, h))]:
-        path, expanded = result
-        cost = path_cost(adj, path) if path else None
-        print(name, "| found:", path is not None, "| cost:", cost, "| expanded:", expanded)
+    df = run_experiments(num_pairs=10)   # start small, raise to 50 once it works
+    print(df.groupby(["mode", "method"])[["found", "cost_m", "expanded", "ms"]].mean())
+
+
+    ### coords, adj = load_graph(step_free=False)
+     #start, goal = random.sample(list(coords), 2)
+    # h = lambda n: haversine(coords[n], coords[goal])
+
+#for name, result in [("BFS", bfs(adj, start, goal)),
+                         #("DFS", dfs(adj, start, goal)),
+                      #   ("UCS", ucs(adj, start, goal)),
+                        # ("A*", astar(adj, start, goal, h))]:
+        #path, expanded = result
+      #  cost = path_cost(adj, path) if path else None
+       # print(name, "| found:", path is not None, "| cost:", cost, "| expanded:", expanded)
