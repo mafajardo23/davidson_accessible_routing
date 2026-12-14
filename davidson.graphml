@@ -3920,7 +3920,7 @@
     <edge source="172206535" target="172315790" id="0">
       <data key="d8">[841056825, 841506761]</data>
       <data key="d9">secondary</data>
-      <data key="d14">['2', '3']</data>
+      <data key="d14">['3', '2']</data>
       <data key="d15">25 mph</data>
       <data key="d16">Griffith Street</data>
       <data key="d11">False</data>
@@ -4801,7 +4801,7 @@
     <edge source="172315790" target="172206535" id="0">
       <data key="d8">[841506761, 841056825]</data>
       <data key="d9">secondary</data>
-      <data key="d14">['2', '3']</data>
+      <data key="d14">['3', '2']</data>
       <data key="d15">25 mph</data>
       <data key="d16">Griffith Street</data>
       <data key="d11">False</data>
@@ -4915,7 +4915,7 @@
     <edge source="172324743" target="172315811" id="0">
       <data key="d8">[16675744, 16670839]</data>
       <data key="d9">residential</data>
-      <data key="d16">['Watson Street', 'Hobbs Street']</data>
+      <data key="d16">['Hobbs Street', 'Watson Street']</data>
       <data key="d11">False</data>
       <data key="d12">True</data>
       <data key="d13">165.05670402220215</data>
@@ -4939,7 +4939,7 @@
     <edge source="172329989" target="10291866592" id="0">
       <data key="d8">[16671616, 16686882]</data>
       <data key="d9">residential</data>
-      <data key="d16">['Thompson Street', 'South Thompson Street']</data>
+      <data key="d16">['South Thompson Street', 'Thompson Street']</data>
       <data key="d11">False</data>
       <data key="d12">True</data>
       <data key="d13">16.45993301262756</data>
@@ -5390,10 +5390,10 @@
     </edge>
     <edge source="172456732" target="10291866589" id="0">
       <data key="d8">[16697056, 772074083]</data>
-      <data key="d9">['secondary', 'residential']</data>
+      <data key="d9">['residential', 'secondary']</data>
       <data key="d14">2</data>
       <data key="d15">['35 mph', '25 mph']</data>
-      <data key="d16">['Pine Road', 'Concord Road']</data>
+      <data key="d16">['Concord Road', 'Pine Road']</data>
       <data key="d11">False</data>
       <data key="d12">[False, True]</data>
       <data key="d13">18.033737477051737</data>
@@ -5447,7 +5447,7 @@
       <data key="d8">[16686333, 16683198]</data>
       <data key="d9">residential</data>
       <data key="d15">25 mph</data>
-      <data key="d16">['Pinecrest Street', 'Ridgewood Avenue']</data>
+      <data key="d16">['Ridgewood Avenue', 'Pinecrest Street']</data>
       <data key="d11">False</data>
       <data key="d12">[False, True]</data>
       <data key="d13">171.09337296235532</data>
@@ -5591,7 +5591,7 @@
       <data key="d8">[16686333, 16683198]</data>
       <data key="d9">residential</data>
       <data key="d15">25 mph</data>
-      <data key="d16">['Pinecrest Street', 'Ridgewood Avenue']</data>
+      <data key="d16">['Ridgewood Avenue', 'Pinecrest Street']</data>
       <data key="d11">False</data>
       <data key="d12">[False, True]</data>
       <data key="d13">171.09337296235532</data>
@@ -9006,7 +9006,7 @@
     <edge source="5866427986" target="5866427986" id="0">
       <data key="d8">[620970417, 637496783]</data>
       <data key="d9">residential</data>
-      <data key="d16">['Soocow Lane', 'Dairy Barn Drive']</data>
+      <data key="d16">['Dairy Barn Drive', 'Soocow Lane']</data>
       <data key="d11">False</data>
       <data key="d12">True</data>
       <data key="d13">185.52230704109255</data>
@@ -9015,7 +9015,7 @@
     <edge source="5866427986" target="5866427986" id="1">
       <data key="d8">[620970417, 637496783]</data>
       <data key="d9">residential</data>
-      <data key="d16">['Soocow Lane', 'Dairy Barn Drive']</data>
+      <data key="d16">['Dairy Barn Drive', 'Soocow Lane']</data>
       <data key="d11">False</data>
       <data key="d12">False</data>
       <data key="d13">185.52230704109263</data>
@@ -9886,7 +9886,7 @@
     </edge>
     <edge source="6318726170" target="172767724" id="0">
       <data key="d8">[674704097, 1548599883, 881798348]</data>
-      <data key="d9">['residential', 'footway']</data>
+      <data key="d9">['footway', 'residential']</data>
       <data key="d11">False</data>
       <data key="d12">True</data>
       <data key="d13">243.46988180643086</data>
@@ -11016,7 +11016,7 @@
     </edge>
     <edge source="6958087018" target="7265726070" id="0">
       <data key="d8">[1125460730, 894262060, 778491573]</data>
-      <data key="d9">['service', 'footway']</data>
+      <data key="d9">['footway', 'service']</data>
       <data key="d11">False</data>
       <data key="d12">True</data>
       <data key="d13">168.31144219303505</data>
@@ -13420,7 +13420,7 @@
     </edge>
     <edge source="7265726070" target="6958087018" id="0">
       <data key="d8">[1125460730, 894262060, 778491573]</data>
-      <data key="d9">['service', 'footway']</data>
+      <data key="d9">['footway', 'service']</data>
       <data key="d11">False</data>
       <data key="d12">False</data>
       <data key="d13">168.31144219303502</data>
@@ -16102,7 +16102,7 @@
     <edge source="10291866515" target="10291866597" id="0">
       <data key="d8">[762503068, 16664014]</data>
       <data key="d9">residential</data>
-      <data key="d16">['Woodland Street', 'Baker Drive']</data>
+      <data key="d16">['Baker Drive', 'Woodland Street']</data>
       <data key="d11">False</data>
       <data key="d12">[False, True]</data>
       <data key="d13">16.805053224896746</data>
@@ -16433,9 +16433,9 @@
     </edge>
     <edge source="10291866589" target="172456732" id="0">
       <data key="d8">[16697056, 772074083]</data>
-      <data key="d9">['secondary', 'residential']</data>
+      <data key="d9">['residential', 'secondary']</data>
       <data key="d15">['35 mph', '25 mph']</data>
-      <data key="d16">['Pine Road', 'Concord Road']</data>
+      <data key="d16">['Concord Road', 'Pine Road']</data>
       <data key="d11">False</data>
       <data key="d12">[False, True]</data>
       <data key="d13">18.033737477051737</data>
@@ -16486,7 +16486,7 @@
     <edge source="10291866592" target="172329989" id="0">
       <data key="d8">[16671616, 16686882]</data>
       <data key="d9">residential</data>
-      <data key="d16">['Thompson Street', 'South Thompson Street']</data>
+      <data key="d16">['South Thompson Street', 'Thompson Street']</data>
       <data key="d11">False</data>
       <data key="d12">False</data>
       <data key="d13">16.45993301262756</data>
@@ -16511,7 +16511,7 @@
       <data key="d8">[762503068, 16664014]</data>
       <data key="d9">residential</data>
       <data key="d15">25 mph</data>
-      <data key="d16">['Woodland Street', 'Baker Drive']</data>
+      <data key="d16">['Baker Drive', 'Woodland Street']</data>
       <data key="d11">False</data>
       <data key="d12">[False, True]</data>
       <data key="d13">16.805053224896746</data>
@@ -17241,7 +17241,7 @@
     <edge source="10291866791" target="10291866794" id="0">
       <data key="d8">[841056824, 398554995]</data>
       <data key="d9">secondary</data>
-      <data key="d14">['2', '3']</data>
+      <data key="d14">['3', '2']</data>
       <data key="d15">25 mph</data>
       <data key="d16">Griffith Street</data>
       <data key="d11">False</data>
@@ -17277,7 +17277,7 @@
     <edge source="10291866794" target="10291866791" id="0">
       <data key="d8">[841056824, 398554995]</data>
       <data key="d9">secondary</data>
-      <data key="d14">['2', '3']</data>
+      <data key="d14">['3', '2']</data>
       <data key="d15">25 mph</data>
       <data key="d16">Griffith Street</data>
       <data key="d11">False</data>
@@ -20776,7 +20776,7 @@
       <data key="d13">87.16897591344943</data>
       <data key="d17">LINESTRING (-80.8504299 35.501594, -80.8499652 35.5014364, -80.8497559 35.5014048, -80.8496367 35.5015806)</data>
     </edge>
-    <data key="d0">2026-12-06 23:17:07</data>
+    <data key="d0">2026-12-13 16:35:59</data>
     <data key="d1">OSMnx 2.1.2</data>
     <data key="d2">epsg:4326</data>
     <data key="d3">True</data>

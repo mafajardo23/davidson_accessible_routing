@@ -110,8 +110,20 @@ def path_cost(adj, path):
         counter = counter + adj[path[i]][path[i + 1]]
 
     return counter
- 
- 
+
+def nearest_node(coords, lat, lon):
+    """
+    Find the map node closest to a (lat, lon) point.
+    """
+    closest = None
+    closest_dist = None
+    for node in coords:
+        dist = haversine(coords[node], (lat, lon))
+        if closest is None or dist < closest_dist:
+            closest = node
+            closest_dist = dist
+    return closest
+
 # ---------------------------------------------------------------
 # 3. SEARCH ALGORITHMS
 # Each returns (path or None, nodes_expanded)
@@ -271,6 +283,44 @@ def run_experiments(num_pairs=50, seed=1):
     df = pd.DataFrame(rows)
     df.to_csv("results.csv", index=False)
     return df
+
+def building_detours():
+    """
+    For every pair of buildings, compare the standard and step-free shortest routes.
+    """
+    coords, adj_std = load_graph(step_free=False)
+    _, adj_sf = load_graph(step_free=True)
+    buildings = pd.read_csv("freq_locations.csv", skipinitialspace=True)
+
+    # find each  closest point on the map
+    nodes = {}
+    for _, row in buildings.iterrows():
+        nodes[row["name"]] = nearest_node(coords, row["lat"], row["lon"])
+
+    names = list(nodes)
+    longer = 0
+    total = 0
+
+    # every pair of buildings once
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            a = names[i]
+            b = names[j]
+            path_std, _ = ucs(adj_std, nodes[a], nodes[b])
+            path_sf, _ = ucs(adj_sf, nodes[a], nodes[b])
+            standard = path_cost(adj_std, path_std)
+            total += 1
+
+            if path_sf is None:
+                print(f"{a} -> {b}: NO step-free route")
+                longer += 1
+            else:
+                step_free = path_cost(adj_sf, path_sf)
+                if step_free > standard + 0.01:
+                    print(f"{a} -> {b}: {standard:.0f} m vs {step_free:.0f} m step-free (+{step_free - standard:.0f} m)")
+                    longer += 1
+
+    print(f"\n{longer} of {total} trips are longer without stairs")
   
  
 if __name__ == "__main__":
@@ -278,9 +328,10 @@ if __name__ == "__main__":
     # df = run_experiments()
     # print(df.groupby(["mode", "method"])[["found", "cost_m", "expanded", "ms"]].mean())
 
-    df = run_experiments(num_pairs=10)   # make this number bigger/change it
+    df = run_experiments(num_pairs=100)   # make this number bigger/change it
     print(df.groupby(["mode", "method"])[["found", "cost_m", "expanded", "ms"]].mean())
 
+    building_detours()
 
     ### coords, adj = load_graph(step_free=False)
      #start, goal = random.sample(list(coords), 2)
